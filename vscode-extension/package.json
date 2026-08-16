@@ -1,0 +1,81 @@
+{
+  "name": "codeshield",
+  "displayName": "CodeShield Security Auditor",
+  "description": "Real-time vulnerability, hardcoded secret detection, .gitignore leak prevention, and offline Ollama AI model security integration.",
+  "version": "1.0.0",
+  "publisher": "codeshield-security",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Security",
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeshield.scanActiveDocument",
+        "title": "CodeShield: Scan Current Document",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "codeshield.checkGitignore",
+        "title": "CodeShield: Audit Workspace .gitignore",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "codeshield.fixGitignore",
+        "title": "CodeShield: Fix .gitignore Leak Protections",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "codeshield.ignoreFinding",
+        "title": "CodeShield: Ignore Warning (Insert Comment)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeshield-container",
+          "title": "CodeShield",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "codeshield-container": [
+        {
+          "type": "webview",
+          "id": "codeshield-sidebar",
+          "name": "Security Dashboard"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "CodeShield Configuration",
+      "properties": {
+        "codeshield.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "description": "URL of the local CodeShield Python backend server."
+        },
+        "codeshield.scanIntervalMs": {
+          "type": "number",
+          "default": 750,
+          "description": "Debounce delay (in milliseconds) before scanning editor on type."
+        },
+        "codeshield.enableOllamaAI": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable offline Ollama model deep semantic analysis."
+        }
+      }
+    }
+  }
+}
